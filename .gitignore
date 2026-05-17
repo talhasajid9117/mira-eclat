@@ -1,0 +1,18 @@
+node_modules/
+.env
+public/uploads/
+AppData/
+.android/
+.TurboVPN/
+.gradle/
+.vscode/
+Downloads/
+Music/
+Pictures/
+Videos/
+OneDrive/
+Superposition/
+My project/
+Setup Guide In-Editor Tutorial/
+-1.14-windows.xml
+.emulator_console_auth_token

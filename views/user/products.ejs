@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shop - Mira Eclat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">Mira Eclat</a>
+    <div class="nav-links">
+      <span>Hi, <%= user %> 🌸</span>
+      <a href="/products">Shop</a>
+      <a href="/orders/my-orders">My Orders</a>
+      <a href="/cart" class="cart-btn">🛒 Cart</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </nav>
+
+  <div class="search-section">
+    <div class="search-wrapper">
+      <input class="search-input" type="text" id="searchBar" placeholder="Search for jewelry, crafts..." oninput="filterProducts()">
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+
+  <div class="page-header">
+    <h1>Our <span>Collection</span></h1>
+    <p>Handcrafted pieces made with love 💕</p>
+  </div>
+
+  <div class="shop-wrapper">
+    <div class="products-grid" id="productsGrid">
+      <% if (products.length === 0) { %>
+        <div class="empty-state" style="grid-column:1/-1">
+          <p>No products yet. Check back soon! 🌸</p>
+        </div>
+      <% } %>
+      <% products.forEach(product => { %>
+        <div class="product-card" data-name="<%= product.name.toLowerCase() %>" data-category="<%= product.category.toLowerCase() %>">
+          <div class="product-card-img">
+            <% if (product.image) { %>
+              <img src="/uploads/<%= product.image %>" alt="<%= product.name %>">
+            <% } else { %>
+              <div class="no-image">📿<span>No Image</span></div>
+            <% } %>
+            <div class="product-card-overlay">
+              <a href="/products/<%= product._id %>" class="btn-soft">View 👁</a>
+              <form action="/cart/add" method="POST" style="display:inline">
+                <input type="hidden" name="productId" value="<%= product._id %>">
+                <button type="submit" class="btn-soft">🛒 Add</button>
+              </form>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="category-badge"><%= product.category %></span>
+            <h3><%= product.name %></h3>
+            <p><%= product.description ? product.description.substring(0,80) + '...' : 'A beautiful handcrafted piece.' %></p>
+            <div class="product-footer">
+              <span class="price">Rs. <%= product.price %></span>
+              <a href="/products/<%= product._id %>" class="btn-soft">View →</a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Mira Eclat</div>
+    <div class="footer-tagline">💕 Handcrafted with love</div>
+    <p>&copy; 2026 Mira Eclat. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function filterProducts() {
+      const query = document.getElementById('searchBar').value.toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card => {
+        const name = card.dataset.name || '';
+        const cat = card.dataset.category || '';
+        card.classList.toggle('hidden', !name.includes(query) && !cat.includes(query));
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= product.name %> - Mira Eclat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">Mira Eclat</a>
+    <div class="nav-links">
+      <span>Hi, <%= user %> 🌸</span>
+      <a href="/products">Shop</a>
+      <a href="/orders/my-orders">My Orders</a>
+      <a href="/cart" class="cart-btn">🛒 Cart</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </nav>
+
+  <div class="detail-container">
+    <div class="detail-image">
+      <% if (product.image) { %>
+        <img src="/uploads/<%= product.image %>" alt="<%= product.name %>">
+      <% } else { %>
+        <div class="no-image large">📿<span>No Image</span></div>
+      <% } %>
+    </div>
+    <div class="detail-info">
+      <span class="category-badge"><%= product.category %></span>
+      <h1><%= product.name %></h1>
+      <p class="detail-desc"><%= product.description %></p>
+      <div class="detail-price">Rs. <%= product.price %></div>
+      <span class="stock-tag">✅ <%= product.stock %> in stock</span>
+      <div class="divider"></div>
+
+      <form action="/cart/add" method="POST">
+        <input type="hidden" name="productId" value="<%= product._id %>">
+        <button type="submit" class="btn" style="margin-bottom:14px;width:100%;justify-content:center">🛒 Add to Cart</button>
+      </form>
+
+      <form action="/orders/place" method="POST" class="add-to-cart-form">
+        <input type="hidden" name="productId" value="<%= product._id %>">
+        <div class="qty-wrapper">
+          <span class="qty-label">Qty</span>
+          <input class="qty-input" type="number" name="quantity" value="1" min="1" max="<%= product.stock %>" required>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea name="address" rows="3" placeholder="Enter your full delivery address" required style="border-radius:14px;border:2px solid var(--border);padding:13px 18px;font-family:'Nunito',sans-serif;font-size:14px;width:100%;outline:none;background:var(--blush);transition:all 0.25s"></textarea>
+        </div>
+        <button type="submit" class="btn-outline" style="width:100%;justify-content:center">📦 Place Order Directly</button>
+      </form>
+
+      <a href="/products" class="btn-soft" style="margin-top:16px;display:inline-flex">← Back to Shop</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Mira Eclat</div>
+    <p>&copy; 2026 Mira Eclat</p>
+  </footer>
+</body>
+</html>

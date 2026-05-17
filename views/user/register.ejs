@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - Mira Eclat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">Mira Eclat</a>
+    <div class="nav-links">
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    </div>
+  </nav>
+  <div class="form-page">
+    <div class="form-container">
+      <span class="form-emoji">💎</span>
+      <h2>Create Account</h2>
+      <p class="form-subtitle">Join the Mira Eclat family today</p>
+      <form action="/register" method="POST">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Your beautiful name" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Create a strong password" required>
+        </div>
+        <button type="submit" class="btn" style="width:100%;justify-content:center">Join Us 🌸</button>
+      </form>
+      <p>Already have an account? <a href="/login">Login here</a> ✨</p>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">Mira Eclat</div>
+    <p>&copy; 2026 Mira Eclat</p>
+  </footer>
+</body>
+</html>

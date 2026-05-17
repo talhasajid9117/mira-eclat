@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= product ? 'Edit' : 'Add' %> Product - Mira Eclat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Mira Eclat — Admin</div>
+    <div class="nav-links">
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </nav>
+
+  <div class="form-container">
+    <h2><%= product ? 'Edit Product' : 'Add New Product' %></h2>
+
+    <form action="<%= product ? '/admin/products/' + product._id + '?_method=PUT' : '/admin/products' %>" method="POST" enctype="multipart/form-data">
+
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" name="name" value="<%= product ? product.name : '' %>" required>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" rows="3"><%= product ? product.description : '' %></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Price (Rs.)</label>
+        <input type="number" name="price" value="<%= product ? product.price : '' %>" required>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select name="category">
+          <option value="beaded-jewelry" <%= product && product.category === 'beaded-jewelry' ? 'selected' : '' %>>Beaded Jewelry</option>
+          <option value="crocheted-crafts" <%= product && product.category === 'crocheted-crafts' ? 'selected' : '' %>>Crocheted Crafts</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Stock Quantity</label>
+        <input type="number" name="stock" value="<%= product ? product.stock : 0 %>" required>
+      </div>
+
+      <div class="form-group">
+        <label>Product Image</label>
+        <input type="file" name="image" accept="image/*">
+        <% if (product && product.image) { %>
+          <img src="/uploads/<%= product.image %>" width="80" style="margin-top:8px;border-radius:6px">
+        <% } %>
+      </div>
+
+      <button type="submit" class="btn"><%= product ? 'Update Product' : 'Add Product' %></button>
+      <a href="/admin/dashboard" class="btn-outline" style="margin-left:10px">Cancel</a>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Mira Eclat Admin Panel</p>
+  </footer>
+</body>
+</html>

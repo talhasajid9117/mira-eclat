@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Cart - Mira Eclat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">Mira Eclat</a>
+    <div class="nav-links">
+      <a href="/products">Shop</a>
+      <a href="/orders/my-orders">My Orders</a>
+      <a href="/cart" class="cart-btn">🛒 Cart</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </nav>
+
+  <div class="cart-page">
+    <h1>🛒 My Cart</h1>
+
+    <% if (!cart || cart.items.length === 0) { %>
+      <div class="empty-cart">
+        <span class="empty-cart-emoji">🛍️</span>
+        <h2>Your cart is empty!</h2>
+        <p>Looks like you haven't added anything yet 💕</p>
+        <a href="/products" class="btn">Start Shopping ✨</a>
+      </div>
+    <% } else { %>
+      <% let total = 0; %>
+      <% cart.items.forEach(item => { %>
+        <% if (item.product) { %>
+          <% total += item.product.price * item.quantity; %>
+          <div class="cart-item">
+            <% if (item.product.image) { %>
+              <img src="/uploads/<%= item.product.image %>" alt="<%= item.product.name %>">
+            <% } else { %>
+              <div class="cart-item-no-img">📿</div>
+            <% } %>
+            <div>
+              <div class="cart-item-name"><%= item.product.name %></div>
+              <div class="cart-item-price">Rs. <%= item.product.price %> each</div>
+              <div style="font-size:13px;color:var(--light);margin-top:4px">Subtotal: Rs. <%= item.product.price * item.quantity %></div>
+            </div>
+            <div class="cart-item-controls">
+              <form action="/cart/update" method="POST" class="qty-form">
+                <input type="hidden" name="productId" value="<%= item.product._id %>">
+                <input type="number" name="quantity" value="<%= item.quantity %>" min="1" max="<%= item.product.stock %>">
+                <button type="submit" class="btn-edit">Update</button>
+              </form>
+              <form action="/cart/remove" method="POST">
+                <input type="hidden" name="productId" value="<%= item.product._id %>">
+                <button type="submit" class="btn-delete">Remove 🗑</button>
+              </form>
+            </div>
+          </div>
+        <% } %>
+      <% }) %>
+
+      <div class="cart-summary">
+        <div class="cart-summary-row">
+          <span>Items (<%= cart.items.length %>)</span>
+          <span>Rs. <%= total %></span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Delivery</span>
+          <span style="color:var(--green);font-weight:700">Free 🎉</span>
+        </div>
+        <div class="cart-summary-row" style="padding-top:16px;border-top:2px solid var(--border)">
+          <span class="cart-total">Total</span>
+          <span class="cart-total-price">Rs. <%= total %></span>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="/products" class="btn-outline">← Continue Shopping</a>
+          <a href="/products" class="btn">Checkout 💳</a>
+        </div>
+      </div>
+    <% } %>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Mira Eclat</div>
+    <p>&copy; 2026 Mira Eclat</p>
+  </footer>
+</body>
+</html>
